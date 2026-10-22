@@ -1,0 +1,6 @@
+{
+  "name": "OSBRONT — Connected Healthcare Platform",
+  "description": "Africa's connected healthcare ecosystem uniting patients, verified pharmacies, and cold-chain medical couriers to ensure every life is within reach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

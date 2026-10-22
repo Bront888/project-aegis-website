@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-osbront-blue: #0B63F6;
+  --color-osbront-navy: #071A3D;
+  --color-osbront-cyan: #22C7F2;
+  --color-osbront-cloud: #F3F6FA;
+}
+
+:root {
+  font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* Custom scrollbars and accessible focus styles */
+:focus-visible {
+  outline: 2px solid #0B63F6;
+  outline-offset: 2px;
+}
+
+/* Tabular figures for data tables and statistics */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
