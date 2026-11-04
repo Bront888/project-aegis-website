@@ -1,25 +1,117 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --color-osbront-blue: #0B63F6;
-  --color-osbront-navy: #071A3D;
-  --color-osbront-cyan: #22C7F2;
-  --color-osbront-cloud: #F3F6FA;
+  --font-display: "Bricolage Grotesque", "Public Sans", system-ui, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Brand (fixed by the owner) */
+  --color-ink: #071A3D;      /* Navy */
+  --color-rx: #0B63F6;       /* Blue: actions */
+  --color-route: #22C7F2;    /* Cyan: the live route */
+  --color-paper: #F3F6FA;    /* Cloud: page ground */
+  /* Meaning colours */
+  --color-label: #FFB020;    /* pharmacy-label amber: needs attention */
+  --color-cleared: #0E9F6E;  /* approved, delivered */
+  --color-alert: #D63B3B;    /* errors */
+
+  --radius-field: 10px;
+  --radius-label: 22px;
 }
 
-:root {
-  font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+html {
+  scroll-behavior: smooth;
 }
 
-/* Custom scrollbars and accessible focus styles */
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-rx) 22%, transparent);
+}
+
 :focus-visible {
-  outline: 2px solid #0B63F6;
-  outline-offset: 2px;
+  outline: 3px solid var(--color-rx);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* Tabular figures for data tables and statistics */
-.tabular-nums {
+.tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Loading placeholders: a quiet sweep, never a spinner. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  border-radius: 8px;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-sweep {
+  to { transform: translateX(100%); }
+}
+
+/* Pharmacy-label card: a perforated slip used for orders and receipts. */
+.label-card {
+  position: relative;
+  background: #fff;
+  border-radius: var(--radius-label);
+  box-shadow: 0 1px 0 rgb(7 26 61 / 0.06), 0 18px 40px -24px rgb(7 26 61 / 0.35);
+}
+.label-perf {
+  position: relative;
+  border-top: 2px dashed color-mix(in srgb, var(--color-ink) 18%, transparent);
+  margin-inline: 22px;
+}
+.label-perf::before,
+.label-perf::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--perf-bg, var(--color-paper));
+}
+.label-perf::before { left: -33px; }
+.label-perf::after { right: -33px; }
+
+/* Route line for the hero: the path draws once, the rider moves between stops. */
+.rider {
+  transition: transform 1.6s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.rider-pulse {
+  transform-origin: center;
+  animation: rider-pulse 1.8s ease-out infinite;
+}
+@keyframes rider-pulse {
+  0% { transform: scale(0.6); opacity: 0.55; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .skeleton::after, .rider-pulse { animation: none; }
+  .rider { transition: none; }
+  * { scroll-behavior: auto !important; }
 }
