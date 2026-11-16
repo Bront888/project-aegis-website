@@ -63,7 +63,9 @@ export function RouteLine({ step, stops = ORDER_STOPS, className = '', onStepCha
     return () => window.clearTimeout(id);
   }, [controlled, reduced, current, stops.length]);
 
-  useEffect(() => onStepChange?.(current), [current, onStepChange]);
+  useEffect(() => {
+    onStepChange?.(current);
+  }, [current, onStepChange]);
 
   const segments = useMemo(() => stops.slice(0, -1).map((s, i) => segmentPath(s, stops[i + 1])), [stops]);
   const segRefs = useRef<(SVGPathElement | null)[]>([]);
