@@ -82,13 +82,14 @@ export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T
 
   const send = () => {
     const headers: Record<string, string> = { Accept: 'application/json' };
-    if (body !== undefined) headers['Content-Type'] = 'application/json';
+    const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
+    if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
     const token = session.getAccess();
     if (auth && token) headers.Authorization = `Bearer ${token}`;
     return fetchWithTimeout(path, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : isForm ? (body as FormData) : JSON.stringify(body),
       signal,
     });
   };

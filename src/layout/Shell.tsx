@@ -13,6 +13,20 @@ function Header() {
         <Logo />
         <nav aria-label="Main" className="flex items-center gap-1 sm:gap-3">
           <NavLink
+            to="/shop"
+            className={({ isActive }) =>
+              `rounded-full px-3 py-2 text-sm font-semibold hover:bg-ink/6 sm:px-4 ${isActive ? 'bg-ink/6' : ''}`
+            }
+          >
+            Order
+          </NavLink>
+          {status === 'authenticated' && user?.role === 'patient' ? (
+            <NavLink to="/orders" className={({ isActive }) =>
+              `hidden rounded-full px-4 py-2 text-sm font-semibold hover:bg-ink/6 sm:inline-block ${isActive ? 'bg-ink/6' : ''}`}>
+              My orders
+            </NavLink>
+          ) : null}
+          <NavLink
             to="/how-it-works"
             className={({ isActive }) =>
               `hidden rounded-full px-4 py-2 text-sm font-semibold hover:bg-ink/6 sm:inline-block ${isActive ? 'bg-ink/6' : ''}`

@@ -9,6 +9,11 @@ import { ForgotPassword } from './pages/ForgotPassword';
 import { ResetPassword } from './pages/ResetPassword';
 import { Account } from './pages/Account';
 import { NotFound } from './pages/NotFound';
+import { Shop } from './pages/Shop';
+import { Cart } from './pages/Cart';
+import { Orders } from './pages/Orders';
+import { OrderDetail } from './pages/OrderDetail';
+import { PaymentReturn } from './pages/PaymentReturn';
 
 export function App() {
   return (
@@ -16,6 +21,8 @@ export function App() {
       <Route element={<Shell />}>
         <Route index element={<Home />} />
         <Route path="how-it-works" element={<HowItWorks />} />
+        <Route path="shop" element={<Shop />} />
+        <Route path="cart" element={<Cart />} />
         <Route element={<GuestOnly />}>
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
@@ -24,6 +31,9 @@ export function App() {
         </Route>
         <Route element={<RequireAuth />}>
           <Route path="account" element={<Account />} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="orders/:id" element={<OrderDetail />} />
+          <Route path="payment/return" element={<PaymentReturn />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>

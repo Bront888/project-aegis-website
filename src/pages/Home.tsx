@@ -12,7 +12,8 @@ export function Home() {
           Order from verified pharmacies. A pharmacist reviews your order first, and you pay only after it is approved.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink to="/register">Create an account</ButtonLink>
+          <ButtonLink to="/shop">Order medicine</ButtonLink>
+          <ButtonLink to="/register" variant="quiet">Create an account</ButtonLink>
           <ButtonLink to="/how-it-works" variant="quiet">See how it works</ButtonLink>
         </div>
         <RouteLine className="mt-12 w-full max-w-2xl md:ml-auto" />
