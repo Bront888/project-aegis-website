@@ -12,7 +12,7 @@ const TOWN_NAME = /^[\p{Script=Latin}\p{M}0-9 .'-]{2,80}$/u;
 /** Same rules as the server, so most mistakes are caught before sending. */
 export function validContact(raw: string): boolean {
   const v = raw.trim();
-  if (!v) return true;
+  if (!v) return false;
   if (v.includes('@')) return v.length <= 254 && EMAIL.test(v);
   return PHONE.test(v.replace(/[\s\-().]/g, ''));
 }
@@ -26,17 +26,15 @@ export function placeName(p: Place): string {
   return p.kind === 'listed' ? p.town.name : p.name.trim().replace(/\s+/g, ' ');
 }
 
-/** The exact body for POST /coverage/waitlist. The contact is sent only with consent. */
+/** The exact body for POST /coverage/waitlist. A contact and consent are both required. */
 export function waitlistBody(p: Place, role: Role | null, contact: string, consent: boolean, token: string | null) {
   const body: Record<string, unknown> =
     p.kind === 'listed'
       ? { state_id: p.town.state.id, lga_id: p.town.lga.id, town_id: p.town.id }
       : { state_id: p.state.id, lga_id: p.lga.id, town_name: placeName(p) };
   if (role) body.role = role;
-  if (contact.trim() && consent) {
-    body.contact = contact.trim();
-    body.consent = true;
-  }
+  body.contact = contact.trim();
+  body.consent = consent;
   if (token) body.bot_token = token;
   return body;
 }

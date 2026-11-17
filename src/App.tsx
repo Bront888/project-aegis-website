@@ -15,8 +15,23 @@ import { Orders } from './pages/Orders';
 import { OrderDetail } from './pages/OrderDetail';
 import { PaymentReturn } from './pages/PaymentReturn';
 import { Waitlist } from './pages/Waitlist';
+import { About } from './pages/About';
+import { PRELAUNCH } from './lib/config';
 
 export function App() {
+  if (PRELAUNCH) {
+    return (
+      <Routes>
+        <Route element={<Shell />}>
+          <Route index element={<Waitlist />} />
+          <Route path="waitlist" element={<Waitlist />} />
+        <Route path="about" element={<About />} />
+          <Route path="about" element={<About />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    );
+  }
   return (
     <Routes>
       <Route element={<Shell />}>

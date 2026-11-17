@@ -26,7 +26,7 @@ export function Waitlist() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErr, setFieldErr] = useState<{ typed?: string; contact?: string; consent?: string }>({});
-  const [done, setDone] = useState<{ name: string; withContact: boolean } | null>(null);
+  const [done, setDone] = useState<{ name: string } | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const widget = useRef<string | null>(null);
 
@@ -65,7 +65,7 @@ export function Waitlist() {
     const errs: typeof fieldErr = {};
     if (place.kind === 'unlisted' && !validTownName(typed)) errs.typed = 'Use 2 to 80 letters, digits, spaces or - . \'';
     if (!validContact(contact)) errs.contact = 'Enter a Nigerian phone number or an email address.';
-    else if (contact.trim() && !consent) errs.consent = 'Tick the box so we can keep your phone number or email.';
+    else if (!consent) errs.consent = 'Tick the box so we can keep your phone number or email.';
     setFieldErr(errs);
     if (Object.keys(errs).length) return;
     if (!token) return setError('Wait for the check below to finish, then try again.');
@@ -73,7 +73,7 @@ export function Waitlist() {
     setBusy(true);
     try {
       await api('/coverage/waitlist', { method: 'POST', auth: false, body: waitlistBody(place, role, contact, consent, token) });
-      setDone({ name: placeName(place), withContact: Boolean(contact.trim()) });
+      setDone({ name: placeName(place) });
       setContact('');
     } catch (err) {
       setError(errorMessage(err));
@@ -90,9 +90,7 @@ export function Waitlist() {
         <section className="label-card p-8" aria-live="polite">
           <h1 className="font-display text-3xl font-bold">You’re on the list for {done.name}</h1>
           <p className="mt-3 text-ink/72">
-            {done.withContact
-              ? 'We will message you once, when OSBRONT opens there. To be removed, reply STOP to that message.'
-              : 'Thank you. Your town now counts towards where we open next.'}
+            We will message you once, when OSBRONT opens there. To be removed, reply STOP to that message.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button variant="quiet" onClick={() => setDone(null)}>Add another town</Button>
@@ -107,7 +105,7 @@ export function Waitlist() {
     <div className="mx-auto max-w-2xl px-4 py-10 sm:py-14">
       <h1 className="font-display text-4xl font-bold leading-tight">Be first when OSBRONT arrives</h1>
       <p className="mt-3 text-lg text-ink/72">
-        Choose your town. Leave a phone number or email if you want us to tell you when we open there.
+        Choose your town and leave a phone number or email, and we will tell you when we open there.
       </p>
 
       <form onSubmit={submit} noValidate className="mt-8 space-y-7">
@@ -142,7 +140,7 @@ export function Waitlist() {
         </fieldset>
 
         <div>
-          <Field label="Phone number or email (optional)" inputMode="email" autoComplete="off" value={contact}
+          <Field label="Phone number or email" inputMode="email" autoComplete="off" value={contact} required
             maxLength={254} placeholder="0803 123 4567" error={fieldErr.contact}
             onChange={(e) => setContact(e.target.value)} />
           <label className="mt-4 flex cursor-pointer items-start gap-3">

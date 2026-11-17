@@ -18,3 +18,10 @@ function resolveBaseUrl(): string {
 export const API_BASE_URL = resolveBaseUrl();
 export const IS_STAGING = API_BASE_URL.includes('staging') || API_BASE_URL.includes('localhost');
 export const REQUEST_TIMEOUT_MS = 20_000;
+
+/**
+ * Pre-launch build (VITE_PRELAUNCH=true): only the waiting list and About us
+ * exist. Sign-in, sign-up and ordering are not even routed, so nothing points
+ * visitors at features that are closed on the server.
+ */
+export const PRELAUNCH = (import.meta.env.VITE_PRELAUNCH as string | undefined)?.trim() === 'true';

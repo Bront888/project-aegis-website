@@ -27,7 +27,23 @@ function contentSecurityPolicy(): Plugin {
   };
 }
 
+// Social previews (WhatsApp, Facebook) need absolute links. Set VITE_SITE_URL
+// (e.g. https://osbront.com) for the public build.
+function socialLinks(): Plugin {
+  return {
+    name: 'osbront-social-links',
+    apply: 'build',
+    transformIndexHtml(html) {
+      const site = process.env.VITE_SITE_URL?.trim().replace(/\/$/, '');
+      if (!site || !/^https:\/\/[a-z0-9.-]+$/i.test(site)) return html;
+      return html
+        .replace('content="/brand/osbront-social.png"', `content="${site}/brand/osbront-social.png"`)
+        .replace('</head>', `  <meta property="og:url" content="${site}/" />\n    <link rel="canonical" href="${site}/" />\n  </head>`);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), contentSecurityPolicy()],
+  plugins: [react(), tailwindcss(), contentSecurityPolicy(), socialLinks()],
   server: { port: 3000, host: true },
 });
