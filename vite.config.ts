@@ -8,7 +8,8 @@ import { defineConfig, type Plugin } from 'vite';
 function contentSecurityPolicy(): Plugin {
   const csp = [
     "default-src 'self'",
-    "script-src 'self'",
+    "script-src 'self' https://challenges.cloudflare.com",
+    "frame-src https://challenges.cloudflare.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src https://fonts.gstatic.com",
     "img-src 'self' data: blob:",

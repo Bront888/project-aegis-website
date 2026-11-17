@@ -57,7 +57,10 @@ export function Shop() {
         <section className="label-card mt-8 p-8 text-center">
           <h2 className="font-display text-2xl font-bold">{NOT_HERE}</h2>
           <p className="mt-2 text-ink/72">OSBRONT delivers only in towns where a partner pharmacy serves.</p>
-          <Button variant="quiet" className="mt-6" onClick={() => setChanging(true)}>Choose another town</Button>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <ButtonLink to="/waitlist">Tell me when you arrive</ButtonLink>
+            <Button variant="quiet" onClick={() => setChanging(true)}>Choose another town</Button>
+          </div>
         </section>
       ) : covered === null ? (
         <LoadingRegion label="Checking your town"><Skeleton className="mt-8 h-40 w-full rounded-[22px]" /></LoadingRegion>

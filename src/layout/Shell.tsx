@@ -69,6 +69,7 @@ function Footer() {
         </div>
         <nav aria-label="Footer" className="flex flex-col gap-2 text-sm">
           <Link className="text-white/80 hover:text-white" to="/how-it-works">How it works</Link>
+          <Link className="text-white/80 hover:text-white" to="/waitlist">Waiting list</Link>
           <Link className="text-white/80 hover:text-white" to="/login">Sign in</Link>
           <Link className="text-white/80 hover:text-white" to="/register">Create account</Link>
         </nav>

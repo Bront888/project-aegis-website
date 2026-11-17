@@ -14,6 +14,7 @@ import { Cart } from './pages/Cart';
 import { Orders } from './pages/Orders';
 import { OrderDetail } from './pages/OrderDetail';
 import { PaymentReturn } from './pages/PaymentReturn';
+import { Waitlist } from './pages/Waitlist';
 
 export function App() {
   return (
@@ -23,6 +24,7 @@ export function App() {
         <Route path="how-it-works" element={<HowItWorks />} />
         <Route path="shop" element={<Shop />} />
         <Route path="cart" element={<Cart />} />
+        <Route path="waitlist" element={<Waitlist />} />
         <Route element={<GuestOnly />}>
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
