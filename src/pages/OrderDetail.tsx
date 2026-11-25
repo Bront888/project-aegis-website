@@ -19,6 +19,7 @@ const FAILED_REASON: Record<string, string> = {
 export function statusText(o: Order): string {
   if (o.status === 'pending') {
     if (o.prescription_review === 'pending') return 'Waiting for the pharmacist to check your prescription';
+    if (o.paid) return 'Paid. Waiting for the pharmacy to start preparing it';
     if (o.payment_allowed) return 'Ready to pay';
     return 'Waiting';
   }
@@ -34,7 +35,7 @@ export function statusText(o: Order): string {
 
 function step(o: Order): number {
   switch (o.status) {
-    case 'pending': return o.payment_allowed ? 1 : 0;
+    case 'pending': return o.paid ? 2 : o.payment_allowed ? 1 : 0;
     case 'processing': return 2;
     case 'ready_for_delivery': return 2;
     case 'out_for_delivery': return 3;
@@ -110,7 +111,7 @@ export function OrderDetail() {
 
       {order.status === 'pending' && order.prescription_review === 'pending' ? <PrescriptionUpload orderId={order.id} /> : null}
 
-      {order.status === 'pending' && order.payment_allowed ? (
+      {order.status === 'pending' && order.payment_allowed && !order.paid ? (
         <div className="label-card mt-6 p-5">
           <p className="font-semibold">Your order is approved. Pay to send it to the pharmacy.</p>
           <Button className="mt-4 w-full sm:w-auto" busy={payBusy} onClick={pay}>

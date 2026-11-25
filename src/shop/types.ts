@@ -48,9 +48,14 @@ export interface Order {
   total_kobo: number | null;
   prescription_review: 'not_required' | 'pending' | 'approved' | 'rejected' | null;
   payment_allowed: boolean | null;
+  /** True once a payment succeeded (patient, the order's pharmacy, admins). */
+  paid?: boolean | null;
   delivery_code: string | null;
   delivery_failed_reason: string | null;
   medicine_name: string;
+  quantity: number;
+  /** The order's pharmacy and admins only. */
+  pharmacy_payout_kobo?: number | null;
   created_at: string;
   updated_at: string;
 }

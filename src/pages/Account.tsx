@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
-import { Button } from '../ui/Button';
+import { Button, ButtonLink } from '../ui/Button';
 
 export function Account() {
   const { user, logout } = useAuth();
@@ -25,7 +25,11 @@ export function Account() {
         <div><dt className="text-sm text-ink/65">Phone</dt><dd className="font-semibold">{user.phone_number}</dd></div>
         <div><dt className="text-sm text-ink/65">Account type</dt><dd className="font-semibold capitalize">{user.role}</dd></div>
       </dl>
-      <p className="mt-6 text-ink/72">Ordering opens soon. Your account is ready for it.</p>
+      {user.role === 'pharmacist' && user.verification_status === 'verified' ? (
+        <ButtonLink to="/pharmacy" className="mt-6">Go to your pharmacy</ButtonLink>
+      ) : (
+        <p className="mt-6 text-ink/72">Ordering opens soon. Your account is ready for it.</p>
+      )}
       <Button variant="quiet" className="mt-6" onClick={() => { logout(); navigate('/', { replace: true }); }}>Sign out</Button>
     </div>
   );

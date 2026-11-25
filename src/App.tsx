@@ -16,6 +16,9 @@ import { OrderDetail } from './pages/OrderDetail';
 import { PaymentReturn } from './pages/PaymentReturn';
 import { Waitlist } from './pages/Waitlist';
 import { About } from './pages/About';
+import { RequirePharmacist } from './pharmacy/RequirePharmacist';
+import { PharmacyDashboard } from './pages/pharmacy/PharmacyDashboard';
+import { PharmacyOrder } from './pages/pharmacy/PharmacyOrder';
 import { PRELAUNCH } from './lib/config';
 
 export function App() {
@@ -25,7 +28,6 @@ export function App() {
         <Route element={<Shell />}>
           <Route index element={<Waitlist />} />
           <Route path="waitlist" element={<Waitlist />} />
-        <Route path="about" element={<About />} />
           <Route path="about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Route>
@@ -40,6 +42,7 @@ export function App() {
         <Route path="shop" element={<Shop />} />
         <Route path="cart" element={<Cart />} />
         <Route path="waitlist" element={<Waitlist />} />
+        <Route path="about" element={<About />} />
         <Route element={<GuestOnly />}>
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
@@ -51,6 +54,10 @@ export function App() {
           <Route path="orders" element={<Orders />} />
           <Route path="orders/:id" element={<OrderDetail />} />
           <Route path="payment/return" element={<PaymentReturn />} />
+        </Route>
+        <Route element={<RequirePharmacist />}>
+          <Route path="pharmacy" element={<PharmacyDashboard />} />
+          <Route path="pharmacy/orders/:id" element={<PharmacyOrder />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>

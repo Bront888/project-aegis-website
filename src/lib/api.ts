@@ -122,6 +122,34 @@ export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T
   return parsed as T;
 }
 
+/**
+ * A signed-in file download (e.g. a prescription), kept in memory only.
+ * The caller turns it into an object URL and revokes it when done.
+ */
+export async function apiBlob(path: string): Promise<Blob> {
+  const send = () => {
+    const token = session.getAccess();
+    return fetchWithTimeout(path, { method: 'GET', headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  };
+  let res: Response;
+  try {
+    res = await send();
+    if (res.status === 401 && session.getRefresh() && (await refreshSession())) res = await send();
+  } catch {
+    throw new ApiError(0, 'Cannot reach OSBRONT. Check your connection and try again.');
+  }
+  if (!res.ok) {
+    let body: unknown = null;
+    try {
+      body = await res.json();
+    } catch {
+      body = null;
+    }
+    throw new ApiError(res.status, readableError(res.status, body));
+  }
+  return res.blob();
+}
+
 /** Message safe to show a person for anything a request can throw. */
 export function errorMessage(err: unknown): string {
   if (err instanceof ApiError) return err.message;

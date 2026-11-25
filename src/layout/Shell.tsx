@@ -32,18 +32,26 @@ function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Logo />
         <nav aria-label="Main" className="flex items-center gap-1 sm:gap-3">
-          <NavLink
-            to="/shop"
-            className={({ isActive }) =>
-              `rounded-full px-3 py-2 text-sm font-semibold hover:bg-ink/6 sm:px-4 ${isActive ? 'bg-ink/6' : ''}`
-            }
-          >
-            Order
-          </NavLink>
+          {user?.role !== 'pharmacist' ? (
+            <NavLink
+              to="/shop"
+              className={({ isActive }) =>
+                `rounded-full px-3 py-2 text-sm font-semibold hover:bg-ink/6 sm:px-4 ${isActive ? 'bg-ink/6' : ''}`
+              }
+            >
+              Order
+            </NavLink>
+          ) : null}
           {status === 'authenticated' && user?.role === 'patient' ? (
             <NavLink to="/orders" className={({ isActive }) =>
               `hidden rounded-full px-4 py-2 text-sm font-semibold hover:bg-ink/6 sm:inline-block ${isActive ? 'bg-ink/6' : ''}`}>
               My orders
+            </NavLink>
+          ) : null}
+          {status === 'authenticated' && user?.role === 'pharmacist' && user.verification_status === 'verified' ? (
+            <NavLink to="/pharmacy" className={({ isActive }) =>
+              `rounded-full px-3 py-2 text-sm font-semibold hover:bg-ink/6 sm:px-4 ${isActive ? 'bg-ink/6' : ''}`}>
+              Pharmacy
             </NavLink>
           ) : null}
           <NavLink
