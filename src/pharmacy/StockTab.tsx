@@ -4,6 +4,7 @@ import { formatNaira } from '../lib/money';
 import { Button } from '../ui/Button';
 import { LoadingRegion, Skeleton } from '../ui/Skeleton';
 import { koboToInput, nairaToKobo, validStock } from './logic';
+import { AddMedicine } from './AddMedicine';
 import type { InventoryItem } from './types';
 
 function Row({ item, onSaved, onRemoved }: {
@@ -109,8 +110,10 @@ export function StockTab() {
   return (
     <div>
       <p className="text-ink/72">
-        Set your own price and stock for each medicine. To sell a medicine that is not on your list, ask OSBRONT to add it.
+        Set your own price and stock for each medicine on your list.
       </p>
+      <AddMedicine onAdded={(i) => setItems((all) => [...(all ?? []).filter((x) => x.medicine_id !== i.medicine_id), i]
+        .sort((a, b) => a.name.localeCompare(b.name)))} />
       {error ? <p role="alert" className="mt-4 text-alert">{error}</p> : null}
       {items && items.length > 6 ? (
         <input type="search" placeholder="Find a medicine" value={search} onChange={(e) => setSearch(e.target.value)}
@@ -121,7 +124,7 @@ export function StockTab() {
           <div className="mt-5 space-y-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-36 rounded-[22px]" />)}</div>
         </LoadingRegion>
       ) : null}
-      {items && items.length === 0 ? <p className="mt-6 font-medium">No medicines on your list yet. Ask OSBRONT to add your first ones.</p> : null}
+      {items && items.length === 0 ? <p className="mt-6 font-medium">No medicines on your list yet. Use “Add a medicine” to add your first ones.</p> : null}
       <ul className="mt-5 space-y-3">
         {shown?.map((i) => (
           <Row key={i.medicine_id} item={i}

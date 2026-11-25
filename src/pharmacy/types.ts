@@ -38,3 +38,15 @@ export interface Prescription {
   status: 'pending_review' | 'approved' | 'rejected';
   review_notes: string | null;
 }
+
+export interface MasterMedicine {
+  id: number;
+  name: string;
+  generic_name: string | null;
+  strength: string | null;
+  dosage_form: string | null;
+  category: string | null;
+  pack: string | null;
+  requires_prescription: boolean;
+  on_my_list: boolean;
+}
