@@ -1,7 +1,13 @@
-// Cloudflare Workers static site (the website at osbront.com.ng).
-// No server code: Cloudflare serves the built files in dist/.
+// Cloudflare Workers static site. No server code: Cloudflare serves dist/.
 // Build-time settings (VITE_*) are set in the Cloudflare dashboard under
 // Settings -> Build -> Variables and secrets, never here.
+//
+// Two Workers are built from this repo:
+// - project-aegis-website: the public site (osbront.com.ng), deploy command
+//   `npx wrangler deploy`.
+// - osbront-demo: the full site against STAGING for pharmacy meetings
+//   (demo.osbront.com.ng, behind Cloudflare Access), deploy command
+//   `npx wrangler deploy --env demo`.
 {
   "name": "project-aegis-website",
   "compatibility_date": "2026-11-01",
@@ -9,5 +15,10 @@
     "directory": "./dist",
     // Unknown paths (/about, /waitlist) get index.html so the app's router handles them.
     "not_found_handling": "single-page-application"
+  },
+  "env": {
+    "demo": {
+      "name": "osbront-demo"
+    }
   }
 }
