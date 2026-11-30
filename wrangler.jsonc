@@ -1,0 +1,13 @@
+// Cloudflare Workers static site (the website at osbront.com.ng).
+// No server code: Cloudflare serves the built files in dist/.
+// Build-time settings (VITE_*) are set in the Cloudflare dashboard under
+// Settings -> Build -> Variables and secrets, never here.
+{
+  "name": "project-aegis-website",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths (/about, /waitlist) get index.html so the app's router handles them.
+    "not_found_handling": "single-page-application"
+  }
+}
