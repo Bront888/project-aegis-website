@@ -19,6 +19,9 @@ import { About } from './pages/About';
 import { RequirePharmacist } from './pharmacy/RequirePharmacist';
 import { PharmacyDashboard } from './pages/pharmacy/PharmacyDashboard';
 import { PharmacyOrder } from './pages/pharmacy/PharmacyOrder';
+import { RequireRider } from './rider/RequireRider';
+import { RiderDashboard } from './pages/rider/RiderDashboard';
+import { RiderDelivery } from './pages/rider/RiderDelivery';
 import { PRELAUNCH } from './lib/config';
 
 export function App() {
@@ -58,6 +61,10 @@ export function App() {
         <Route element={<RequirePharmacist />}>
           <Route path="pharmacy" element={<PharmacyDashboard />} />
           <Route path="pharmacy/orders/:id" element={<PharmacyOrder />} />
+        </Route>
+        <Route element={<RequireRider />}>
+          <Route path="rider" element={<RiderDashboard />} />
+          <Route path="rider/deliveries/:id" element={<RiderDelivery />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Route>

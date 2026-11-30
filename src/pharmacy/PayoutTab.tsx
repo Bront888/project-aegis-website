@@ -8,7 +8,10 @@ import type { Bank, PayoutAccount } from './types';
 
 const select = 'min-h-12 w-full rounded-field border border-ink/25 bg-white px-3';
 
-function AccountForm({ banks, onSaved, isChange }: { banks: Bank[]; onSaved: (a: PayoutAccount) => void; isChange: boolean }) {
+/** Pharmacies choose account type and payout timing; riders are paid by OSBRONT on the 28th. */
+export type PayoutOwner = 'pharmacist' | 'courier';
+
+function AccountForm({ banks, onSaved, isChange, owner }: { banks: Bank[]; onSaved: (a: PayoutAccount) => void; isChange: boolean; owner: PayoutOwner }) {
   const [bank, setBank] = useState('');
   const [number, setNumber] = useState('');
   const [holder, setHolder] = useState<'business' | 'personal'>('business');
@@ -25,7 +28,7 @@ function AccountForm({ banks, onSaved, isChange }: { banks: Bank[]; onSaved: (a:
     setError(null);
     setName(null);
     try {
-      const r = await api<{ account_name: string }>('/pharmacist/payout-account/resolve', {
+      const r = await api<{ account_name: string }>(`/${owner}/payout-account/resolve`, {
         method: 'POST', body: { bank_code: bank, account_number: number.trim() },
       });
       setName(r.account_name);
@@ -42,9 +45,11 @@ function AccountForm({ banks, onSaved, isChange }: { banks: Bank[]; onSaved: (a:
     setBusy(true);
     setError(null);
     try {
-      onSaved(await api<PayoutAccount>('/pharmacist/payout-account', {
+      onSaved(await api<PayoutAccount>(`/${owner}/payout-account`, {
         method: 'PUT',
-        body: { bank_code: bank, account_number: number.trim(), account_holder: holder, settlement_schedule: schedule },
+        body: owner === 'pharmacist'
+          ? { bank_code: bank, account_number: number.trim(), account_holder: holder, settlement_schedule: schedule }
+          : { bank_code: bank, account_number: number.trim() },
       }));
     } catch (err) {
       setError(errorMessage(err));
@@ -72,9 +77,10 @@ function AccountForm({ banks, onSaved, isChange }: { banks: Bank[]; onSaved: (a:
       </label>
       {name ? (
         <p className="rounded-field border border-cleared/40 bg-cleared/8 px-4 py-3" aria-live="polite">
-          Account name: <strong>{name}</strong>. Check this is your pharmacy's account before saving.
+          Account name: <strong>{name}</strong>. Check this is {owner === 'pharmacist' ? "your pharmacy's" : 'your own'} account before saving.
         </p>
       ) : null}
+      {owner === 'pharmacist' ? (
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm font-medium">
           Account type
@@ -92,6 +98,7 @@ function AccountForm({ banks, onSaved, isChange }: { banks: Bank[]; onSaved: (a:
           </select>
         </label>
       </div>
+      ) : null}
       <Button type="submit" busy={busy} disabled={!ready}>{name ? 'Save account' : 'Check account name'}</Button>
       {isChange ? (
         <p className="text-sm text-ink/65">A change waits for OSBRONT's approval. Until then, payouts keep going to your current account.</p>
@@ -100,19 +107,19 @@ function AccountForm({ banks, onSaved, isChange }: { banks: Bank[]; onSaved: (a:
   );
 }
 
-export function PayoutTab() {
+export function PayoutTab({ owner = 'pharmacist' }: { owner?: PayoutOwner }) {
   const [account, setAccount] = useState<PayoutAccount | null | undefined>(undefined);
   const [banks, setBanks] = useState<Bank[] | null>(null);
   const [changing, setChanging] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    api<PayoutAccount>('/pharmacist/payout-account').then(setAccount, (e) => {
+    api<PayoutAccount>(`/${owner}/payout-account`).then(setAccount, (e) => {
       if (e instanceof ApiError && e.status === 404) setAccount(null);
       else setError(errorMessage(e));
     });
     api<Bank[]>('/payouts/banks').then(setBanks, (e) => setError(errorMessage(e)));
-  }, []);
+  }, [owner]);
 
   if (error) return <p role="alert" className="text-alert">{error}</p>;
   if (account === undefined || !banks) {
@@ -122,7 +129,9 @@ export function PayoutTab() {
   return (
     <div>
       <p className="text-ink/72">
-        Payment for your medicines goes straight from Paystack to this account. OSBRONT never holds it.
+        {owner === 'pharmacist'
+          ? 'Payment for your medicines goes straight from Paystack to this account. OSBRONT never holds it.'
+          : 'OSBRONT pays your earnings into this account every month, on the 28th. Use an account in your own name.'}
       </p>
       {account ? (
         <div className="label-card mt-5 p-5 sm:p-6">
@@ -140,11 +149,11 @@ export function PayoutTab() {
         </div>
       ) : (
         <p className="mt-5 rounded-field border border-label/60 bg-label/15 px-4 py-3 font-medium">
-          Add an account so patients can buy from you.
+          {owner === 'pharmacist' ? 'Add an account so patients can buy from you.' : 'Add your bank account so we can pay you.'}
         </p>
       )}
       {!account || (changing && !account.pending_change) ? (
-        <AccountForm banks={banks} isChange={Boolean(account)}
+        <AccountForm banks={banks} isChange={Boolean(account)} owner={owner}
           onSaved={(a) => { setAccount(a); setChanging(false); }} />
       ) : null}
     </div>

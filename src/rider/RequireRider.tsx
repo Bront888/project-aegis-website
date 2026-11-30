@@ -1,0 +1,13 @@
+import { Navigate, Outlet } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext';
+import { PageSkeleton } from '../auth/RequireAuth';
+
+/** Verified riders only. Others go to their account page, which explains their status. */
+export function RequireRider() {
+  const { status, user } = useAuth();
+  if (status === 'loading') return <PageSkeleton />;
+  if (!user || user.role !== 'courier' || user.verification_status !== 'verified') {
+    return <Navigate to="/account" replace />;
+  }
+  return <Outlet />;
+}

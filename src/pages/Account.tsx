@@ -27,6 +27,8 @@ export function Account() {
       </dl>
       {user.role === 'pharmacist' && user.verification_status === 'verified' ? (
         <ButtonLink to="/pharmacy" className="mt-6">Go to your pharmacy</ButtonLink>
+      ) : user.role === 'courier' && user.verification_status === 'verified' ? (
+        <ButtonLink to="/rider" className="mt-6">Go to your deliveries</ButtonLink>
       ) : (
         <p className="mt-6 text-ink/72">Ordering opens soon. Your account is ready for it.</p>
       )}
